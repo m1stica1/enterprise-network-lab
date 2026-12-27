@@ -1,0 +1,119 @@
+{
+  "started_utc": "2026-12-27T14:37:14+00:00",
+  "baseline": {
+    "bgp_localpref_and_best": {
+      "192.0.2.6": [
+        100,
+        false
+      ],
+      "192.0.2.2": [
+        200,
+        true
+      ]
+    },
+    "wireguard_peers_with_handshake": {
+      "hq": 2,
+      "west": 2,
+      "east": 2
+    },
+    "admin_from_hq": "reachable",
+    "clients": {
+      "pcwest": {
+        "lease": "10.10.10.121",
+        "gateway": "10.10.10.1",
+        "dns": "10.20.20.10",
+        "portal": {
+          "node": "server",
+          "peer": "10.10.10.121",
+          "port": 8080
+        },
+        "admin_denied_packets": 1,
+        "egress": {
+          "node": "isp1",
+          "peer": "192.0.2.1",
+          "port": 8080
+        }
+      },
+      "pceast": {
+        "lease": "10.30.30.133",
+        "gateway": "10.30.30.1",
+        "dns": "10.20.20.10",
+        "portal": {
+          "node": "server",
+          "peer": "10.30.30.133",
+          "port": 8080
+        },
+        "admin_denied_packets": 1,
+        "egress": {
+          "node": "isp1",
+          "peer": "192.0.2.1",
+          "port": 8080
+        }
+      }
+    }
+  },
+  "ospf": {
+    "before": {
+      "dev": "wg-hq",
+      "gateway": "10.255.0.1",
+      "protocol": "ospf"
+    },
+    "detour_verified_s": 4.453,
+    "during": {
+      "dev": "wg-east",
+      "gateway": "10.255.0.10",
+      "protocol": "ospf"
+    },
+    "return_path": {
+      "dev": "wg-east",
+      "gateway": "10.255.0.6",
+      "protocol": "ospf"
+    },
+    "ping": {
+      "sent": 60,
+      "received": 43,
+      "lost": 17,
+      "max_reply_gap_s": 3.696
+    },
+    "after": {
+      "dev": "wg-hq",
+      "gateway": "10.255.0.1",
+      "protocol": "ospf"
+    }
+  },
+  "bgp": {
+    "before": {
+      "dev": "eth1",
+      "gateway": "192.0.2.2",
+      "protocol": "bgp"
+    },
+    "during": {
+      "dev": "eth2",
+      "gateway": "192.0.2.6",
+      "protocol": "bgp"
+    },
+    "connections": {
+      "pcwest": {
+        "node": "isp2",
+        "peer": "192.0.2.5",
+        "port": 8080
+      },
+      "pceast": {
+        "node": "isp2",
+        "peer": "192.0.2.5",
+        "port": 8080
+      }
+    },
+    "backup_verified_s": 3.672,
+    "both_down": {
+      "vip_routes": 0,
+      "internal_http": "up at both branches"
+    },
+    "after": {
+      "dev": "eth1",
+      "gateway": "192.0.2.2",
+      "protocol": "bgp"
+    }
+  },
+  "final_checks": "passed"
+}

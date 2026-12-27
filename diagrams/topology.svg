@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1080" height="656" viewBox="0 0 1080 656" role="img" aria-labelledby="title description">
+  <title id="title">Enterprise Network Lab — routing and failover</title>
+  <desc id="description">Both providers advertise the same simulated anycast address. HQ prefers ISP 1 and
+    uses ISP 2 as backup. Three WireGuard tunnels form an OSPF area 0 triangle. The two tunnels to HQ
+    have cost 10 each. The tunnel linking West and East has cost 50. West and East DHCP clients access
+    the HQ service on a separate VLAN through a filtering router that also handles outbound SNAT.</desc>
+  <defs>
+    <linearGradient id="backdrop" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0b1626"/>
+      <stop offset="1" stop-color="#10293b"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.1" fill="#7793ac" opacity=".17"/>
+    </pattern>
+    <g id="router" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle r="20"/>
+      <path d="M-11 -5H11L5 -11M11 5H-11L-5 11"/>
+    </g>
+    <g id="laptop" stroke="#adcbff" stroke-width="2.3" stroke-linejoin="round" fill="none">
+      <rect x="-16" y="-14" width="32" height="22" rx="3"/>
+      <path d="M-16 8 -21 14H21L16 8M-5 -7 -1 -3 -5 1M2 1H7" stroke-linecap="round"/>
+    </g>
+    <g id="rack" stroke="#adcbff" stroke-width="2.3" fill="none" stroke-linecap="round">
+      <rect x="-18" y="-16" width="36" height="14" rx="3"/>
+      <rect x="-18" y="2" width="36" height="14" rx="3"/>
+      <path d="M-11 -9H-10M-11 9H-10M1 -9H11M1 9H11"/>
+    </g>
+    <g id="socket" stroke-width="2.5" fill="#0c1a29"><circle r="4.5"/></g>
+    <g id="branch-lan">
+      <rect width="272" height="80" rx="12" fill="#172e4a" stroke="#597da8" stroke-width="1.5"/>
+      <use xlink:href="#laptop" x="39" y="40"/>
+    </g>
+  </defs>
+  <rect width="1080" height="656" rx="20" fill="url(#backdrop)"/>
+  <rect width="1080" height="656" rx="20" fill="url(#grid)"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#f3f8fc">
+    <!-- Each ISP originates its own copy of the same /32. There is no third Internet node. -->
+    <g text-anchor="middle">
+      <text x="540" y="52" font-weight="700" fill="#afc7dc" font-size="16" letter-spacing="2">ANYCAST ON BOTH ISPs</text>
+      <text x="540" y="85" font-size="26" font-weight="700">198.51.100.42/32</text>
+    </g>
+    <rect x="42" y="28" width="272" height="68" rx="14" fill="#162e41" stroke="#64d9c8" stroke-width="2"/>
+    <rect x="766" y="28" width="272" height="68" rx="14" fill="#292d39" stroke="#f4b77a" stroke-width="2"/>
+    <use xlink:href="#router" x="82" y="62" stroke="#72ead0"/>
+    <use xlink:href="#router" x="806" y="62" stroke="#ffbf82"/>
+    <g font-weight="700" font-size="24">
+      <text x="119" y="70">ISP 1</text>
+      <text x="843" y="70">ISP 2</text>
+    </g>
+    <g font-size="19" fill="#c6d9e8">
+      <text x="204" y="69">AS65001</text>
+      <text x="928" y="69">AS65002</text>
+    </g>
+    <g fill="none" stroke-width="3.5">
+      <path d="M178 96V124Q178 144 198 144H430Q450 144 450 164V180" stroke="#64d9c8"/>
+      <path d="M902 96V124Q902 144 882 144H650Q630 144 630 164V180" stroke="#f4b77a" stroke-dasharray="9 7"/>
+    </g>
+    <g text-anchor="middle" font-size="19" font-weight="700">
+      <text x="314" y="130" fill="#89f0db">eBGP · preferred</text>
+      <text x="766" y="130" fill="#ffca94">eBGP · backup</text>
+    </g>
+
+    <!-- The three teal or amber links between routers are WireGuard point-to-point interfaces. -->
+    <g fill="none" stroke-width="3.5">
+      <path d="M370 222H202Q178 222 178 246V432M710 222H878Q902 222 902 246V432" stroke="#64d9c8"/>
+      <path d="M314 468H766" stroke="#f4b77a" stroke-dasharray="9 7"/>
+      <path d="M540 264V310M178 504V548M902 504V548" stroke="#91bdf8"/>
+    </g>
+    <g font-size="20" font-weight="700">
+      <text x="202" y="260" fill="#89f0db">Cost 10</text>
+      <text x="878" y="260" fill="#89f0db" text-anchor="end">Cost 10</text>
+      <text x="540" y="454" fill="#ffca94" text-anchor="middle">Backup · cost 50</text>
+    </g>
+    <g stroke="#64d9c8" stroke-width="2">
+      <rect x="370" y="180" width="340" height="84" rx="14" fill="#114050"/>
+      <rect x="42" y="432" width="272" height="72" rx="14" fill="#123548"/>
+      <rect x="766" y="432" width="272" height="72" rx="14" fill="#123548"/>
+    </g>
+    <g stroke="#86f6df">
+      <use xlink:href="#router" x="414" y="222"/>
+      <use xlink:href="#router" x="82" y="468"/>
+      <use xlink:href="#router" x="806" y="468"/>
+    </g>
+    <g font-size="24" font-weight="700">
+      <text x="453" y="216">HQ router</text>
+      <text x="119" y="476">West router</text>
+      <text x="843" y="476">East router</text>
+    </g>
+    <text x="590" y="215" font-size="19" fill="#c6f7ee">AS65000</text>
+    <text x="453" y="244" font-size="19" fill="#c6f7ee">nftables + SNAT</text>
+
+    <!-- Tagged links end at separate client and server network namespaces. -->
+    <rect x="370" y="310" width="340" height="90" rx="12" fill="#172e4a" stroke="#597da8" stroke-width="1.5"/>
+    <use xlink:href="#rack" x="411" y="355"/>
+    <use xlink:href="#branch-lan" x="42" y="548"/>
+    <use xlink:href="#branch-lan" x="766" y="548"/>
+    <g font-size="20" font-weight="700">
+      <text x="450" y="348">Service · 10.20.20.10</text>
+      <text x="116" y="582">DHCP client</text>
+      <text x="840" y="582">DHCP client</text>
+    </g>
+    <g font-size="18" fill="#c3dbff">
+      <text x="450" y="377">VLAN 20 · 10.20.20.0/24</text>
+      <text x="116" y="610">10.10.10.0/24</text>
+      <text x="840" y="610">10.30.30.0/24</text>
+      <text x="198" y="532">VLAN 10</text>
+      <text x="922" y="532">VLAN 30</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="540" y="556" font-size="22" font-weight="700">OSPF area 0</text>
+      <text x="540" y="586" font-size="19" fill="#b9cfde">Three WireGuard tunnels</text>
+    </g>
+    <g stroke="#72ead0">
+      <use xlink:href="#socket" x="178" y="96"/>
+      <use xlink:href="#socket" x="450" y="180"/>
+      <use xlink:href="#socket" x="370" y="222"/>
+      <use xlink:href="#socket" x="710" y="222"/>
+      <use xlink:href="#socket" x="178" y="432"/>
+      <use xlink:href="#socket" x="902" y="432"/>
+    </g>
+    <g stroke="#ffbf82">
+      <use xlink:href="#socket" x="902" y="96"/>
+      <use xlink:href="#socket" x="630" y="180"/>
+      <use xlink:href="#socket" x="314" y="468"/>
+      <use xlink:href="#socket" x="766" y="468"/>
+    </g>
+    <g stroke="#adcbff">
+      <use xlink:href="#socket" x="540" y="264"/>
+      <use xlink:href="#socket" x="540" y="310"/>
+      <use xlink:href="#socket" x="178" y="504"/>
+      <use xlink:href="#socket" x="178" y="548"/>
+      <use xlink:href="#socket" x="902" y="504"/>
+      <use xlink:href="#socket" x="902" y="548"/>
+    </g>
+  </g>
+</svg>

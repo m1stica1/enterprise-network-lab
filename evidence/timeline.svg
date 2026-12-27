@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440" role="img" aria-labelledby="title desc">
+<title id="title">Prometheus drill timeline</title>
+<desc id="desc">Branch HTTP probes, HQ routing and firing alerts. Each sample is centered on its query time. A question mark means no data.</desc>
+<rect width="100%" height="100%" rx="16" fill="#0c1c2e"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#eaf3fb">
+<text x="26.00" y="40" text-anchor="start" fill="#eaf3fb" font-size="26" font-weight="700">Prometheus drill timeline</text>
+<text x="1070.00" y="40" text-anchor="end" fill="#c0d3e2" font-size="18" font-weight="400">2026-12-27 14:37:14 UTC  ·  2 s step</text>
+<rect x="26" y="64" width="15" height="15" rx="3" fill="#6ee1c6"/>
+<text x="50.00" y="78" text-anchor="start" fill="#eaf3fb" font-size="17" font-weight="400">Baseline</text>
+<rect x="198" y="64" width="15" height="15" rx="3" fill="#ffc587"/>
+<text x="222.00" y="78" text-anchor="start" fill="#eaf3fb" font-size="17" font-weight="400">Backup / degraded</text>
+<rect x="460" y="64" width="15" height="15" rx="3" fill="#ff8e8f"/>
+<text x="484.00" y="78" text-anchor="start" fill="#eaf3fb" font-size="17" font-weight="400">Down / no route</text>
+<rect x="696" y="64" width="15" height="15" rx="3" fill="#c5acff"/>
+<text x="720.00" y="78" text-anchor="start" fill="#eaf3fb" font-size="17" font-weight="400">Alert firing</text>
+<rect x="900" y="64" width="15" height="15" rx="3" fill="#91a4ba"/>
+<text x="924.00" y="78" text-anchor="start" fill="#eaf3fb" font-size="17" font-weight="400">No data</text>
+<text x="26.00" y="117" text-anchor="start" fill="#acc5da" font-size="17" font-weight="400">Elapsed</text>
+<text x="279.76" y="117" text-anchor="middle" fill="#acc5da" font-size="16" font-weight="400">0s</text>
+<path d="M279.76 124V416" stroke="#2b435a"/>
+<text x="377.32" y="117" text-anchor="middle" fill="#acc5da" font-size="16" font-weight="400">10s</text>
+<path d="M377.32 124V416" stroke="#2b435a"/>
+<text x="474.88" y="117" text-anchor="middle" fill="#acc5da" font-size="16" font-weight="400">20s</text>
+<path d="M474.88 124V416" stroke="#2b435a"/>
+<text x="572.44" y="117" text-anchor="middle" fill="#acc5da" font-size="16" font-weight="400">30s</text>
+<path d="M572.44 124V416" stroke="#2b435a"/>
+<text x="670.00" y="117" text-anchor="middle" fill="#acc5da" font-size="16" font-weight="400">40s</text>
+<path d="M670.00 124V416" stroke="#2b435a"/>
+<text x="767.56" y="117" text-anchor="middle" fill="#acc5da" font-size="16" font-weight="400">50s</text>
+<path d="M767.56 124V416" stroke="#2b435a"/>
+<text x="865.12" y="117" text-anchor="middle" fill="#acc5da" font-size="16" font-weight="400">60s</text>
+<path d="M865.12 124V416" stroke="#2b435a"/>
+<text x="962.68" y="117" text-anchor="middle" fill="#acc5da" font-size="16" font-weight="400">70s</text>
+<path d="M962.68 124V416" stroke="#2b435a"/>
+<text x="1060.24" y="117" text-anchor="middle" fill="#acc5da" font-size="16" font-weight="400">80s</text>
+<path d="M1060.24 124V416" stroke="#2b435a"/>
+<text x="26.00" y="152" text-anchor="start" fill="#eaf3fb" font-size="17" font-weight="400">West → HQ HTTP</text>
+<rect x="270.00" y="132" width="136.59" height="28" fill="#6ee1c6" stroke="#0c1c2e" rx="4"><title>West → HQ HTTP, 0–12s, Up</title></rect>
+<text x="338.29" y="152" text-anchor="middle" fill="#0c1c2e" font-size="16" font-weight="700">Up</text>
+<rect x="406.59" y="132" width="19.51" height="28" fill="#ff8e8f" stroke="#0c1c2e" rx="4"><title>West → HQ HTTP, 14s, Down</title></rect>
+<text x="416.34" y="152" text-anchor="middle" fill="#0c1c2e" font-size="16" font-weight="700">×</text>
+<rect x="426.10" y="132" width="643.90" height="28" fill="#6ee1c6" stroke="#0c1c2e" rx="4"><title>West → HQ HTTP, 16–80s, Up</title></rect>
+<text x="748.05" y="152" text-anchor="middle" fill="#0c1c2e" font-size="16" font-weight="700">Up</text>
+<text x="26.00" y="190" text-anchor="start" fill="#eaf3fb" font-size="17" font-weight="400">East → HQ HTTP</text>
+<rect x="270.00" y="170" width="800.00" height="28" fill="#6ee1c6" stroke="#0c1c2e" rx="4"><title>East → HQ HTTP, 0–80s, Up</title></rect>
+<text x="670.00" y="190" text-anchor="middle" fill="#0c1c2e" font-size="16" font-weight="700">Up</text>
+<text x="26.00" y="228" text-anchor="start" fill="#eaf3fb" font-size="17" font-weight="400">HQ OSPF neighbors</text>
+<rect x="270.00" y="208" width="156.10" height="28" fill="#6ee1c6" stroke="#0c1c2e" rx="4"><title>HQ OSPF neighbors, 0–14s, 2</title></rect>
+<text x="348.05" y="228" text-anchor="middle" fill="#0c1c2e" font-size="16" font-weight="700">2</text>
+<rect x="426.10" y="208" width="97.56" height="28" fill="#ffc587" stroke="#0c1c2e" rx="4"><title>HQ OSPF neighbors, 16–24s, 1</title></rect>
+<text x="474.88" y="228" text-anchor="middle" fill="#0c1c2e" font-size="16" font-weight="700">1</text>
+<rect x="523.66" y="208" width="546.34" height="28" fill="#6ee1c6" stroke="#0c1c2e" rx="4"><title>HQ OSPF neighbors, 26–80s, 2</title></rect>
+<text x="796.83" y="228" text-anchor="middle" fill="#0c1c2e" font-size="16" font-weight="700">2</text>
+<text x="26.00" y="266" text-anchor="start" fill="#eaf3fb" font-size="17" font-weight="400">HQ egress</text>
+<rect x="270.00" y="246" width="331.71" height="28" fill="#6ee1c6" stroke="#0c1c2e" rx="4"><title>HQ egress, 0–32s, ISP 1</title></rect>
+<text x="435.85" y="266" text-anchor="middle" fill="#0c1c2e" font-size="16" font-weight="700">ISP 1</text>
+<rect x="601.71" y="246" width="97.56" height="28" fill="#ffc587" stroke="#0c1c2e" rx="4"><title>HQ egress, 34–42s, ISP 2</title></rect>
+<text x="650.49" y="266" text-anchor="middle" fill="#0c1c2e" font-size="16" font-weight="700">ISP 2</text>
+<rect x="699.27" y="246" width="97.56" height="28" fill="#ff8e8f" stroke="#0c1c2e" rx="4"><title>HQ egress, 44–52s, None</title></rect>
+<text x="748.05" y="266" text-anchor="middle" fill="#0c1c2e" font-size="16" font-weight="700">None</text>
+<rect x="796.83" y="246" width="39.02" height="28" fill="#ffc587" stroke="#0c1c2e" rx="4"><title>HQ egress, 54–56s, ISP 2</title></rect>
+<text x="816.34" y="266" text-anchor="middle" fill="#0c1c2e" font-size="16" font-weight="700">2</text>
+<rect x="835.85" y="246" width="234.15" height="28" fill="#6ee1c6" stroke="#0c1c2e" rx="4"><title>HQ egress, 58–80s, ISP 1</title></rect>
+<text x="952.93" y="266" text-anchor="middle" fill="#0c1c2e" font-size="16" font-weight="700">ISP 1</text>
+<text x="26.00" y="309" text-anchor="start" fill="#c5acff" font-size="15" font-weight="700">FIRING ALERTS</text>
+<text x="26.00" y="346" text-anchor="start" fill="#eaf3fb" font-size="17" font-weight="400">OSPFRedundancyLost@hq</text>
+<rect x="270.00" y="326" width="214.63" height="28" fill="#21384d" stroke="#0c1c2e" rx="4"><title>OSPFRedundancyLost@hq, 0–20s, inactive</title></rect>
+<rect x="484.63" y="326" width="58.54" height="28" fill="#c5acff" stroke="#0c1c2e" rx="4"><title>OSPFRedundancyLost@hq, 22–26s, Firing</title></rect>
+<text x="513.90" y="346" text-anchor="middle" fill="#0c1c2e" font-size="16" font-weight="700">!</text>
+<rect x="543.17" y="326" width="526.83" height="28" fill="#21384d" stroke="#0c1c2e" rx="4"><title>OSPFRedundancyLost@hq, 28–80s, inactive</title></rect>
+<text x="26.00" y="384" text-anchor="start" fill="#eaf3fb" font-size="17" font-weight="400">BackupISPActive@hq</text>
+<rect x="270.00" y="364" width="370.73" height="28" fill="#21384d" stroke="#0c1c2e" rx="4"><title>BackupISPActive@hq, 0–36s, inactive</title></rect>
+<rect x="640.73" y="364" width="78.05" height="28" fill="#c5acff" stroke="#0c1c2e" rx="4"><title>BackupISPActive@hq, 38–44s, Firing</title></rect>
+<text x="679.76" y="384" text-anchor="middle" fill="#0c1c2e" font-size="16" font-weight="700">Firing</text>
+<rect x="718.78" y="364" width="117.07" height="28" fill="#21384d" stroke="#0c1c2e" rx="4"><title>BackupISPActive@hq, 46–56s, inactive</title></rect>
+<rect x="835.85" y="364" width="19.51" height="28" fill="#c5acff" stroke="#0c1c2e" rx="4"><title>BackupISPActive@hq, 58s, Firing</title></rect>
+<text x="845.61" y="384" text-anchor="middle" fill="#0c1c2e" font-size="16" font-weight="700">!</text>
+<rect x="855.37" y="364" width="214.63" height="28" fill="#21384d" stroke="#0c1c2e" rx="4"><title>BackupISPActive@hq, 60–80s, inactive</title></rect>
+<text x="26.00" y="422" text-anchor="start" fill="#eaf3fb" font-size="17" font-weight="400">NoISPRoute@hq</text>
+<rect x="270.00" y="402" width="487.80" height="28" fill="#21384d" stroke="#0c1c2e" rx="4"><title>NoISPRoute@hq, 0–48s, inactive</title></rect>
+<rect x="757.80" y="402" width="58.54" height="28" fill="#c5acff" stroke="#0c1c2e" rx="4"><title>NoISPRoute@hq, 50–54s, Firing</title></rect>
+<text x="787.07" y="422" text-anchor="middle" fill="#0c1c2e" font-size="16" font-weight="700">!</text>
+<rect x="816.34" y="402" width="253.66" height="28" fill="#21384d" stroke="#0c1c2e" rx="4"><title>NoISPRoute@hq, 56–80s, inactive</title></rect>
+</g>
+</svg>

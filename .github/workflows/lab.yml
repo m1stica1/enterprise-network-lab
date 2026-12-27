@@ -1,0 +1,66 @@
+name: Network lab
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -v
+      - name: Validate Compose and exercise alert rules
+        run: |
+          docker compose -f monitoring/compose.yaml config --quiet
+          image=$(docker compose -f monitoring/compose.yaml config --images | grep '^prom/prometheus:')
+          promtool() {
+            docker run --rm --entrypoint /bin/promtool \
+              -v "$PWD/monitoring/prometheus:/inputs:ro" -w /inputs "$image" "$@"
+          }
+          promtool check config prometheus.yml
+          promtool test rules rules.test.yml
+
+  failover:
+    needs: policy
+    # Privileged Containerlab deployment only on the main branch of the repository.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Prepare the runner and start the network
+        run: |
+          sudo modprobe -a wireguard 8021q nf_tables
+          python3 lab.py up
+      - name: Check both branches and start monitoring
+        run: |
+          python3 lab.py check
+          docker compose -f monitoring/compose.yaml up -d
+          python3 monitoring/check.py
+      - name: Exercise the detour, provider failover and withdrawal
+        run: |
+          python3 lab.py drill --report .run/drill.json
+          python3 monitoring/check.py
+      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: failover-report
+          path: .run/drill.json
+          include-hidden-files: true
+      - name: Show route state on failure
+        if: failure()
+        run: python3 lab.py status
+      - name: Release lab resources
+        if: always()
+        run: |
+          docker compose -f monitoring/compose.yaml down -v
+          python3 lab.py down
