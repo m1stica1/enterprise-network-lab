@@ -1,0 +1,9 @@
+table inet branch {
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+        # Permit transit during an asymmetric OSPF reconvergence as well.
+        iifname "lan*" oifname "wg-*" ip daddr { 10.20.20.10, 198.51.100.42 } accept
+        iifname "wg-*" oifname "wg-*" accept
+        iifname "wg-*" oifname "lan*" ip saddr { 10.20.20.10, 198.51.100.42 } accept
+    }
+}

@@ -1,0 +1,10 @@
+*
+!routers/
+!routers/*.conf
+!firewall/
+!firewall/*.nft
+!scripts/
+!scripts/node/
+!scripts/node/*.py
+!scripts/node/*.sh
+**/__pycache__/

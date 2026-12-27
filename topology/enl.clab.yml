@@ -1,0 +1,30 @@
+name: enl
+mgmt:
+  network: enl-mgmt
+  ipv4-subnet: 172.29.244.0/24
+topology:
+  defaults:
+    kind: linux
+    image: enl-node:1
+    cmd: sleep infinity
+  nodes:
+    hq:     {mgmt-ipv4: 172.29.244.11}
+    west:   {mgmt-ipv4: 172.29.244.12}
+    east:   {mgmt-ipv4: 172.29.244.13}
+    isp1:   {mgmt-ipv4: 172.29.244.14}
+    isp2:   {mgmt-ipv4: 172.29.244.15}
+    server: {mgmt-ipv4: 172.29.244.16}
+    pcwest: {mgmt-ipv4: 172.29.244.17}
+    pceast: {mgmt-ipv4: 172.29.244.18}
+  links:
+    # Provider handoffs
+    - endpoints: ["hq:eth1", "isp1:eth1"]
+    - endpoints: ["hq:eth2", "isp2:eth1"]
+    # Point-to-point transport for the three WireGuard peers
+    - endpoints: ["hq:eth3", "west:eth1"]
+    - endpoints: ["hq:eth4", "east:eth1"]
+    - endpoints: ["west:eth2", "east:eth2"]
+    # Tagged access links
+    - endpoints: ["hq:eth5", "server:eth1"]
+    - endpoints: ["west:eth3", "pcwest:eth1"]
+    - endpoints: ["east:eth3", "pceast:eth1"]
