@@ -1,0 +1,392 @@
+{
+  "uid": "enl-wan",
+  "title": "Enterprise Network Lab · WAN",
+  "description": "Compare branch reachability, egress selection and tunnel traffic during a fault.",
+  "tags": ["enl", "network"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": false,
+  "refresh": "2s",
+  "time": {"from": "now-5m", "to": "now"},
+  "timepicker": {"refresh_intervals": ["2s", "5s", "10s", "30s", "1m"]},
+  "panels": [
+    {
+      "id": 1,
+      "title": "West → HQ",
+      "type": "stat",
+      "description": "HTTP probe from the west branch client.",
+      "gridPos": {"x": 0, "y": 0, "w": 5, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "enl-prometheus"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "enl_http_up{job=\"enl-branch\",node=\"west\"}",
+          "legendFormat": "{{node}}",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {"0": {"text": "DOWN", "color": "red", "index": 0}, "1": {"text": "UP", "color": "green", "index": 1}}
+            }
+          ],
+          "noValue": "No sample",
+          "color": {"mode": "fixed", "fixedColor": "text"}
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "value",
+        "graphMode": "none",
+        "colorMode": "background",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 2,
+      "title": "East → HQ",
+      "type": "stat",
+      "description": "HTTP probe from the east branch client.",
+      "gridPos": {"x": 5, "y": 0, "w": 5, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "enl-prometheus"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "enl_http_up{job=\"enl-branch\",node=\"east\"}",
+          "legendFormat": "{{node}}",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {"0": {"text": "DOWN", "color": "red", "index": 0}, "1": {"text": "UP", "color": "green", "index": 1}}
+            }
+          ],
+          "noValue": "No sample",
+          "color": {"mode": "fixed", "fixedColor": "text"}
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "value",
+        "graphMode": "none",
+        "colorMode": "background",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 3,
+      "title": "HQ · egress",
+      "type": "stat",
+      "description": "Current route to 198.51.100.42. ISP 1 is preferred. ISP 2 carries traffic during failover.",
+      "gridPos": {"x": 10, "y": 0, "w": 5, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "enl-prometheus"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "enl_active_isp{job=\"enl-hq\"}",
+          "legendFormat": "{{node}}",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {"text": "No route", "color": "red", "index": 0},
+                "1": {"text": "ISP 1", "color": "green", "index": 1},
+                "2": {"text": "ISP 2", "color": "orange", "index": 2}
+              }
+            }
+          ],
+          "noValue": "No sample",
+          "color": {"mode": "fixed", "fixedColor": "text"}
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "value",
+        "graphMode": "none",
+        "colorMode": "background",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 4,
+      "title": "OSPF · Full",
+      "type": "stat",
+      "description": "Full OSPF neighbors observed at HQ. One adjacency can still serve both branches via the transit link.",
+      "gridPos": {"x": 15, "y": 0, "w": 5, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "enl-prometheus"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "enl_ospf_neighbors{job=\"enl-hq\"}",
+          "legendFormat": "{{node}}",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {"text": "0 / 2", "color": "red", "index": 0},
+                "1": {"text": "1 / 2", "color": "orange", "index": 1},
+                "2": {"text": "2 / 2", "color": "green", "index": 2}
+              }
+            }
+          ],
+          "noValue": "No sample",
+          "color": {"mode": "fixed", "fixedColor": "text"}
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "value",
+        "graphMode": "none",
+        "colorMode": "background",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 5,
+      "title": "Exporters",
+      "type": "stat",
+      "description": "Reachable management targets. A failed scrape leaves gaps in the timelines.",
+      "gridPos": {"x": 20, "y": 0, "w": 4, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "enl-prometheus"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(up{job=~\"enl-.*\"})",
+          "legendFormat": "{{node}}",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {"text": "0 / 3", "color": "red", "index": 0},
+                "1": {"text": "1 / 3", "color": "orange", "index": 1},
+                "2": {"text": "2 / 3", "color": "orange", "index": 2},
+                "3": {"text": "3 / 3", "color": "green", "index": 3}
+              }
+            }
+          ],
+          "noValue": "No sample",
+          "color": {"mode": "fixed", "fixedColor": "text"}
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "value",
+        "graphMode": "none",
+        "colorMode": "background",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 6,
+      "title": "Branch HTTP status",
+      "type": "state-timeline",
+      "description": "One probe per client. Missing samples appear as gaps.",
+      "gridPos": {"x": 0, "y": 4, "w": 24, "h": 5},
+      "datasource": {"type": "prometheus", "uid": "enl-prometheus"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "enl_http_up{job=\"enl-branch\"}",
+          "legendFormat": "{{node}}",
+          "instant": false,
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {"0": {"text": "DOWN", "color": "red", "index": 0}, "1": {"text": "UP", "color": "green", "index": 1}}
+            }
+          ],
+          "custom": {"fillOpacity": 85, "lineWidth": 0, "spanNulls": false}
+        },
+        "overrides": []
+      },
+      "options": {
+        "mergeValues": true,
+        "showValue": "auto",
+        "alignValue": "center",
+        "rowHeight": 0.78,
+        "legend": {"showLegend": false},
+        "tooltip": {"mode": "multi"}
+      }
+    },
+    {
+      "id": 7,
+      "title": "BGP path to 198.51.100.42",
+      "type": "state-timeline",
+      "description": "Compare the route switch with HTTP availability above.",
+      "gridPos": {"x": 0, "y": 9, "w": 12, "h": 5},
+      "datasource": {"type": "prometheus", "uid": "enl-prometheus"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "enl_active_isp{job=\"enl-hq\"}",
+          "legendFormat": "HQ",
+          "instant": false,
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {"text": "No route", "color": "red", "index": 0},
+                "1": {"text": "ISP 1", "color": "green", "index": 1},
+                "2": {"text": "ISP 2", "color": "orange", "index": 2}
+              }
+            }
+          ],
+          "custom": {"fillOpacity": 85, "lineWidth": 0, "spanNulls": false}
+        },
+        "overrides": []
+      },
+      "options": {
+        "mergeValues": true,
+        "showValue": "auto",
+        "alignValue": "center",
+        "rowHeight": 0.78,
+        "legend": {"showLegend": false},
+        "tooltip": {"mode": "multi"}
+      }
+    },
+    {
+      "id": 8,
+      "title": "OSPF neighbors at HQ",
+      "type": "state-timeline",
+      "description": "Compare adjacency changes with tunnel traffic below.",
+      "gridPos": {"x": 12, "y": 9, "w": 12, "h": 5},
+      "datasource": {"type": "prometheus", "uid": "enl-prometheus"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "enl_ospf_neighbors{job=\"enl-hq\"}",
+          "legendFormat": "HQ",
+          "instant": false,
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {"text": "0 / 2", "color": "red", "index": 0},
+                "1": {"text": "1 / 2", "color": "orange", "index": 1},
+                "2": {"text": "2 / 2", "color": "green", "index": 2}
+              }
+            }
+          ],
+          "custom": {"fillOpacity": 85, "lineWidth": 0, "spanNulls": false}
+        },
+        "overrides": []
+      },
+      "options": {
+        "mergeValues": true,
+        "showValue": "auto",
+        "alignValue": "center",
+        "rowHeight": 0.78,
+        "legend": {"showLegend": false},
+        "tooltip": {"mode": "multi"}
+      }
+    },
+    {
+      "id": 9,
+      "title": "Inbound WireGuard traffic at HQ",
+      "type": "timeseries",
+      "description": "Mean bytes per second across the last 20 seconds, including routing traffic.",
+      "gridPos": {"x": 0, "y": 14, "w": 12, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "enl-prometheus"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(enl_wireguard_receive_bytes_total{job=\"enl-hq\"}[20s])",
+          "legendFormat": "{{interface}}",
+          "instant": false,
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "Bps",
+          "min": 0,
+          "color": {"mode": "palette-classic"},
+          "custom": {"drawStyle": "line", "lineWidth": 2, "fillOpacity": 12, "showPoints": "never", "spanNulls": false}
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {"displayMode": "table", "placement": "bottom", "showLegend": true, "calcs": ["lastNotNull", "max"]},
+        "tooltip": {"mode": "multi", "sort": "desc"}
+      }
+    },
+    {
+      "id": 10,
+      "title": "Outbound WireGuard traffic at HQ",
+      "type": "timeseries",
+      "description": "Mean bytes per second across the last 20 seconds, including routing traffic.",
+      "gridPos": {"x": 12, "y": 14, "w": 12, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "enl-prometheus"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(enl_wireguard_transmit_bytes_total{job=\"enl-hq\"}[20s])",
+          "legendFormat": "{{interface}}",
+          "instant": false,
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "Bps",
+          "min": 0,
+          "color": {"mode": "palette-classic"},
+          "custom": {"drawStyle": "line", "lineWidth": 2, "fillOpacity": 12, "showPoints": "never", "spanNulls": false}
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {"displayMode": "table", "placement": "bottom", "showLegend": true, "calcs": ["lastNotNull", "max"]},
+        "tooltip": {"mode": "multi", "sort": "desc"}
+      }
+    }
+  ]
+}

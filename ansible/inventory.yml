@@ -1,0 +1,16 @@
+---
+routers:
+  vars:
+    ansible_connection: local
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
+  hosts:
+    hq:
+      expected_daemons: [zebra, bgpd, ospfd]
+    west:
+      expected_daemons: [zebra, ospfd]
+    east:
+      expected_daemons: [zebra, ospfd]
+    isp1:
+      expected_daemons: [zebra, bgpd]
+    isp2:
+      expected_daemons: [zebra, bgpd]

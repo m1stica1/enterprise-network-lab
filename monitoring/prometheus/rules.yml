@@ -1,0 +1,52 @@
+groups:
+  - name: enterprise-network
+    rules:
+      - alert: ExporterUnreachable
+        expr: up{job=~"enl-.*"} == 0
+        for: 6s
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Cannot scrape {{ $labels.node }} over the management network'
+
+      - alert: BranchProbeMissing
+        expr: |
+          (up{job="enl-branch"} == 1)
+            unless on(job, instance) enl_http_up{job="enl-branch"}
+        for: 6s
+        labels:
+          severity: warning
+        annotations:
+          summary: '{{ $labels.node }} exporter returned no HTTP probe result'
+
+      - alert: BranchHTTPDown
+        expr: enl_http_up{job="enl-branch"} == 0
+        for: 4s
+        labels:
+          severity: critical
+        annotations:
+          summary: 'HQ HTTP failed from {{ $labels.node }}'
+
+      - alert: BackupISPActive
+        expr: enl_active_isp{job="enl-hq"} == 2
+        for: 2s
+        labels:
+          severity: warning
+        annotations:
+          summary: HQ selected ISP 2 for the test destination
+
+      - alert: NoISPRoute
+        expr: enl_active_isp{job="enl-hq"} == 0
+        for: 4s
+        labels:
+          severity: critical
+        annotations:
+          summary: HQ lost the route to the test destination
+
+      - alert: OSPFRedundancyLost
+        expr: enl_ospf_neighbors{job="enl-hq"} < 2
+        for: 4s
+        labels:
+          severity: warning
+        annotations:
+          summary: HQ has fewer than two full OSPF adjacencies

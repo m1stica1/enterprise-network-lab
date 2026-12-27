@@ -1,0 +1,22 @@
+global:
+  scrape_interval: 2s
+  scrape_timeout: 1800ms
+  evaluation_interval: 2s
+
+rule_files:
+  - rules.yml
+
+scrape_configs:
+  - job_name: enl-hq
+    static_configs:
+      - targets: ["clab-enl-hq:19100"]
+        labels:
+          node: hq
+  - job_name: enl-branch
+    static_configs:
+      - targets: ["clab-enl-pcwest:19100"]
+        labels:
+          node: west
+      - targets: ["clab-enl-pceast:19100"]
+        labels:
+          node: east

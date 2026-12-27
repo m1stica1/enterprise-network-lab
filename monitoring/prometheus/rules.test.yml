@@ -1,0 +1,77 @@
+rule_files:
+  - rules.yml
+evaluation_interval: 2s
+
+tests:
+  - name: Backup ISP takes over and primary returns
+    interval: 2s
+    input_series:
+      - series: 'enl_active_isp{job="enl-hq",node="hq"}'
+        values: '1 2 2 1'
+    alert_rule_test:
+      - eval_time: 2s
+        alertname: BackupISPActive
+        exp_alerts: []
+      - eval_time: 4s
+        alertname: BackupISPActive
+        exp_alerts:
+          - exp_labels: {job: enl-hq, node: hq, severity: warning}
+            exp_annotations:
+              summary: HQ selected ISP 2 for the test destination
+      - eval_time: 6s
+        alertname: BackupISPActive
+        exp_alerts: []
+
+  - name: Failed HTTP probe, then missing metric, then lost exporter
+    interval: 2s
+    input_series:
+      - series: 'enl_http_up{job="enl-branch",instance="client:19100",node="west",site="west"}'
+        values: '0 0 0 stale'
+      - series: 'up{job="enl-branch",instance="client:19100",node="west"}'
+        values: '1 1 1 1 1 1 1 0 0 0 0'
+    alert_rule_test:
+      - eval_time: 4s
+        alertname: BranchHTTPDown
+        exp_alerts:
+          - exp_labels: {job: enl-branch, instance: 'client:19100', node: west, site: west, severity: critical}
+            exp_annotations:
+              summary: HQ HTTP failed from west
+      - eval_time: 12s
+        alertname: BranchHTTPDown
+        exp_alerts: []
+      - eval_time: 12s
+        alertname: BranchProbeMissing
+        exp_alerts:
+          - exp_labels: {job: enl-branch, instance: 'client:19100', node: west, severity: warning}
+            exp_annotations:
+              summary: west exporter returned no HTTP probe result
+      - eval_time: 20s
+        alertname: BranchProbeMissing
+        exp_alerts: []
+      - eval_time: 20s
+        alertname: ExporterUnreachable
+        exp_alerts:
+          - exp_labels: {job: enl-branch, instance: 'client:19100', node: west, severity: warning}
+            exp_annotations:
+              summary: Cannot scrape west over the management network
+
+  - name: Both upstream routes and a tunnel disappear
+    interval: 2s
+    input_series:
+      - series: 'enl_active_isp{job="enl-hq",node="hq"}'
+        values: '1 0 0 0'
+      - series: 'enl_ospf_neighbors{job="enl-hq",node="hq"}'
+        values: '2 1 1 1'
+    alert_rule_test:
+      - eval_time: 6s
+        alertname: NoISPRoute
+        exp_alerts:
+          - exp_labels: {job: enl-hq, node: hq, severity: critical}
+            exp_annotations:
+              summary: HQ lost the route to the test destination
+      - eval_time: 6s
+        alertname: OSPFRedundancyLost
+        exp_alerts:
+          - exp_labels: {job: enl-hq, node: hq, severity: warning}
+            exp_annotations:
+              summary: HQ has fewer than two full OSPF adjacencies

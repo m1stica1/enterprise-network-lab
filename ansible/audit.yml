@@ -1,0 +1,62 @@
+---
+- name: Audit FRR startup files and running daemons
+  hosts: routers
+  gather_facts: false
+  vars:
+    container: "clab-enl-{{ inventory_hostname }}"
+    source: "{{ playbook_dir }}/../routers/{{ inventory_hostname }}.conf"
+    deployed: /etc/frr/frr.conf
+
+  tasks:
+    - name: Hash the reference file in the checkout
+      ansible.builtin.stat:
+        path: "{{ source }}"
+        checksum_algorithm: sha256
+        get_mime: false
+        get_attributes: false
+      register: reference
+
+    - name: Verify the reference is a regular file
+      ansible.builtin.assert:
+        that: reference.stat.isreg | default(false)
+        fail_msg: "Missing reference file {{ source }}"
+        quiet: true
+
+    - name: Inspect the deployed router without applying changes
+      check_mode: false
+      block:
+        - name: Hash the startup file inside the container
+          ansible.builtin.command:
+            argv: [docker, exec, "{{ container }}", sha256sum, "{{ deployed }}"]
+          changed_when: false
+          register: live
+
+        - name: Ask FRR to parse the file without loading it
+          ansible.builtin.command:
+            argv: [docker, exec, "{{ container }}", vtysh, --dryrun, -f, "{{ deployed }}"]
+          changed_when: false
+          register: syntax
+          failed_when: false
+
+        - name: Query daemons connected to vtysh
+          ansible.builtin.command:
+            argv: [docker, exec, "{{ container }}", vtysh, -c, show daemons]
+          changed_when: false
+          register: daemons
+
+    - name: Reject drift, invalid syntax and missing daemons
+      vars:
+        actual: "{{ live.stdout.split()[0] }}"
+        missing: "{{ expected_daemons | difference(daemons.stdout.split()) }}"
+      ansible.builtin.assert:
+        that:
+          - reference.stat.checksum == actual
+          - syntax.rc == 0
+          - missing | length == 0
+        fail_msg: |-
+          Audit failed for {{ container }}
+          Expected SHA-256 {{ reference.stat.checksum }} ({{ source }})
+          Deployed SHA-256 {{ actual }} ({{ deployed }})
+          FRR parser exit code {{ syntax.rc }} {{ syntax.stdout }} {{ syntax.stderr }}
+          Missing daemons {{ missing }}
+        success_msg: "{{ container }} passed, SHA-256 {{ actual }}, daemons {{ daemons.stdout | trim }}"
