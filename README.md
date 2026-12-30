@@ -61,9 +61,15 @@ ansible-playbook -i ansible/inventory.yml ansible/audit.yml
 
 ## Verified results
 
+### Local verification on 2026-12-30
+
+All **17 Python tests** passed on Windows with Python 3.12.16. They covered routing policy, link recovery logic and consistency between the recorded reports and monitoring data. This run used the saved evidence and did not deploy Containerlab.
+
 ### GitHub Actions
 
-[Run #1](https://github.com/m1stica1/enterprise-network-lab/actions/runs/52125434706) **passed** on 2026-12-29 UTC at [`c79928a`](https://github.com/m1stica1/enterprise-network-lab/commit/c79928afe900f1e7b69cb448acadc52ce9942455). [Workflow](.github/workflows/lab.yml)
+[Run #2 · status and logs](https://github.com/m1stica1/enterprise-network-lab/actions/runs/52821333375) · [`ebb8fdc`](https://github.com/m1stica1/enterprise-network-lab/commit/ebb8fdc842df914e63dc3e1e41af8fce50d6ff88) · 2026-12-30 UTC · [Workflow](.github/workflows/lab.yml)
+
+[Run #1](https://github.com/m1stica1/enterprise-network-lab/actions/runs/52125434706) **passed** on 2026-12-29 UTC at [`c79928a`](https://github.com/m1stica1/enterprise-network-lab/commit/c79928afe900f1e7b69cb448acadc52ce9942455).
 
 | Job | Observed result |
 | --- | --- |
