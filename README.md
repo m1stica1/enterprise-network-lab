@@ -67,16 +67,18 @@ All **17 Python tests** passed on Windows with Python 3.12.16. They covered rout
 
 ### GitHub Actions
 
-[Run #2 · status and logs](https://github.com/m1stica1/enterprise-network-lab/actions/runs/52821333375) · [`ebb8fdc`](https://github.com/m1stica1/enterprise-network-lab/commit/ebb8fdc842df914e63dc3e1e41af8fce50d6ff88) · 2026-12-30 UTC · [Workflow](.github/workflows/lab.yml)
-
-[Run #1](https://github.com/m1stica1/enterprise-network-lab/actions/runs/52125434706) **passed** on 2026-12-29 UTC at [`c79928a`](https://github.com/m1stica1/enterprise-network-lab/commit/c79928afe900f1e7b69cb448acadc52ce9942455).
+[Run #2](https://github.com/m1stica1/enterprise-network-lab/actions/runs/52821333375) **passed** on 2026-12-30 UTC at commit [`ebb8fdc`](https://github.com/m1stica1/enterprise-network-lab/commit/ebb8fdc842df914e63dc3e1e41af8fce50d6ff88). [Workflow](.github/workflows/lab.yml)
 
 | Job | Observed result |
 | --- | --- |
-| [Policy and alert checks](https://github.com/m1stica1/enterprise-network-lab/actions/runs/52125434706/job/162217422144) | All **17 Python tests** passed. Compose and Prometheus configuration checks passed, including tests for six alert rules. |
-| [Live failover drill](https://github.com/m1stica1/enterprise-network-lab/actions/runs/52125434706/job/162217507879) | West rerouted through East. **16 of 60 probes** were lost, with a longest reply gap of **3.536 s**. HQ switched to ISP 2 after ISP 1 failed. With both providers down, the external route disappeared and both branches still reached the HQ portal. |
+| [Policy and alert checks](https://github.com/m1stica1/enterprise-network-lab/actions/runs/52821333375/job/163507564144) | **17 Python tests** passed. Compose and Prometheus configuration checks passed, including tests for six alert rules. |
+| [Live failover drill](https://github.com/m1stica1/enterprise-network-lab/actions/runs/52821333375/job/163643225259) | West rerouted through East. **18 of 60 probes** were lost. The longest gap between replies was **3.952 s**. |
 
-The runner checked ten dashboard queries and six alert rules before and after the drill. The final baseline passed and the workflow uploaded the JSON report as `failover-report`. Pull requests run only the policy job. Pushes and manual runs on `main` also run the privileged Containerlab drill.
+The drill confirmed the OSPF detour after **3.834 s** and the switch to ISP 2 after **0.727 s** in separate fault scenarios. With both providers down, the external route disappeared and both branches still reached the HQ portal. The runner verified all ten dashboard queries and six alert rules before and after the drill. Final checks and cleanup passed.
+
+The workflow uploaded `failover-report`. In [run #1](https://github.com/m1stica1/enterprise-network-lab/actions/runs/52125434706), the same detour lost 16 of 60 probes with a longest reply gap of 3.536 s. Both runs restored the original routes.
+
+Pull requests run only the policy job. Pushes and manual runs on `main` also run the privileged Containerlab drill.
 
 ### What happened during the drill
 
