@@ -69,14 +69,14 @@ All **17 Python tests** passed on Windows with Python 3.12.16. They covered rout
 
 <!-- ci:results:start -->
 
-[Run #2](https://github.com/m1stica1/enterprise-network-lab/actions/runs/52821333375) **passed** on 2026-12-30 UTC at commit [`ebb8fdc`](https://github.com/m1stica1/enterprise-network-lab/commit/ebb8fdc842df914e63dc3e1e41af8fce50d6ff88). [Workflow](.github/workflows/lab.yml)
+[Run #3](https://github.com/m1stica1/enterprise-network-lab/actions/runs/52918460776) **passed** on 2026-12-31 UTC at commit [`a768d29`](https://github.com/m1stica1/enterprise-network-lab/commit/a768d29493678225c58548bc3afae8b6c1ecd3be). [Workflow](.github/workflows/lab.yml)
 
 | Job | Observed result |
 | --- | --- |
-| [Policy and alert checks](https://github.com/m1stica1/enterprise-network-lab/actions/runs/52821333375/job/163507564144) | **17 Python tests** passed. Compose and Prometheus configuration checks passed, including tests for six alert rules. |
-| [Live failover drill](https://github.com/m1stica1/enterprise-network-lab/actions/runs/52821333375/job/163643225259) | West rerouted through East. **18 of 60 probes** were lost. The longest gap between replies was **3.952 s**. |
+| [Policy and alert checks](https://github.com/m1stica1/enterprise-network-lab/actions/runs/52918460776/job/163832590594) | **17 Python tests** passed. Compose and Prometheus configuration checks passed. |
+| [Live failover drill](https://github.com/m1stica1/enterprise-network-lab/actions/runs/52918460776/job/163832688938) | West rerouted through East. **17 of 60 probes** were lost. The longest gap between replies was **3.746 s**. |
 
-The drill confirmed the OSPF detour after **3.834 s** and the switch to ISP 2 after **0.727 s** in separate fault scenarios. With both providers down, the external route disappeared and both branches still reached the HQ portal. The runner verified all ten dashboard queries and six alert rules before and after the drill. Final checks and cleanup passed.
+The drill confirmed the OSPF detour after **3.763 s** and the switch to ISP 2 after **0.690 s** in separate fault scenarios. With both providers down, the external route disappeared and both branches still reached the HQ portal. The runner verified 10 dashboard queries and 6 alert rules before and after the drill. Final checks and cleanup passed.
 
 <!-- ci:results:end -->
 

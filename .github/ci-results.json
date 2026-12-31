@@ -1,0 +1,24 @@
+{
+  "attempt": 1,
+  "date": "2026-12-31",
+  "jobs": {
+    "failover": 163832688938,
+    "policy": 163832590594
+  },
+  "metrics": {
+    "alerts": 6,
+    "bgp": 0.69,
+    "gap": 3.746,
+    "lost": 17,
+    "ospf": 3.763,
+    "queries": 10,
+    "sent": 60,
+    "tests": 17
+  },
+  "number": 3,
+  "repo": "enterprise-network-lab",
+  "run": 52918460776,
+  "schema": 1,
+  "sha": "a768d29493678225c58548bc3afae8b6c1ecd3be",
+  "workflow": "lab.yml"
+}
