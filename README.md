@@ -67,6 +67,8 @@ All **17 Python tests** passed on Windows with Python 3.12.16. They covered rout
 
 ### GitHub Actions
 
+<!-- ci:results:start -->
+
 [Run #2](https://github.com/m1stica1/enterprise-network-lab/actions/runs/52821333375) **passed** on 2026-12-30 UTC at commit [`ebb8fdc`](https://github.com/m1stica1/enterprise-network-lab/commit/ebb8fdc842df914e63dc3e1e41af8fce50d6ff88). [Workflow](.github/workflows/lab.yml)
 
 | Job | Observed result |
@@ -76,7 +78,9 @@ All **17 Python tests** passed on Windows with Python 3.12.16. They covered rout
 
 The drill confirmed the OSPF detour after **3.834 s** and the switch to ISP 2 after **0.727 s** in separate fault scenarios. With both providers down, the external route disappeared and both branches still reached the HQ portal. The runner verified all ten dashboard queries and six alert rules before and after the drill. Final checks and cleanup passed.
 
-The workflow uploaded `failover-report`. In [run #1](https://github.com/m1stica1/enterprise-network-lab/actions/runs/52125434706), the same detour lost 16 of 60 probes with a longest reply gap of 3.536 s. Both runs restored the original routes.
+<!-- ci:results:end -->
+
+The workflow uploads `failover-report`. For comparison, in [run #1](https://github.com/m1stica1/enterprise-network-lab/actions/runs/52125434706), the same detour lost 16 of 60 probes with a longest reply gap of 3.536 s. That run also restored the original routes.
 
 Pull requests run only the policy job. Pushes and manual runs on `main` also run the privileged Containerlab drill.
 
